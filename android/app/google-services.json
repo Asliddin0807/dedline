@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "400693939116",
+    "firebase_url": "https://dedline-fa795-default-rtdb.firebaseio.com",
+    "project_id": "dedline-fa795",
+    "storage_bucket": "dedline-fa795.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:400693939116:android:7a98e65630df0238c08809",
+        "android_client_info": {
+          "package_name": "com.dedline"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "400693939116-2b0cbvbapps4lhdjt7nkg96akdco3n5j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxQKr9YUfNsvBO19_lt4Vny_ccFCwBvww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "400693939116-2b0cbvbapps4lhdjt7nkg96akdco3n5j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
