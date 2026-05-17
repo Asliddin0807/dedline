@@ -21,6 +21,7 @@ import {
   addDoc,
 } from '@react-native-firebase/firestore';
 import { useUser } from '../../hooks/useUser';
+import { image_data } from '../../constants/image-data';
 
 const services = [
   { title: 'Referat', icon: '📘', color: '#F1E9FF' },
@@ -59,7 +60,7 @@ export default function HomeScreen({ navigation }: Props) {
           <View style={styles.userRow}>
             <Image
               source={{
-                uri: 'https://i.pravatar.cc/150?img=12',
+                uri: 'https://i.postimg.cc/qBDRfkZY/man-a.png',
               }}
               style={styles.avatar}
             />

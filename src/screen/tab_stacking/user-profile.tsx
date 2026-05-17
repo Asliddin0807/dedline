@@ -13,8 +13,10 @@ import {
 } from 'react-native';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import LogoutModal from '../../components/modal';
+import LogoutModal from '../../components/modals/modal';
 import { useUser } from '../../hooks/useUser';
+import { UserModal, UserType } from '../../components/modals/profile-modal';
+import { image_data } from '../../constants/image-data';
 
 const menuItems = [
   {
@@ -42,6 +44,9 @@ const menuItems = [
 export default function ProfileScreen({ navigation }: any) {
   const [darkMode, setDarkMode] = useState(false);
   const [logoutVisible, setLogoutVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  const [selectedUser, setSelectedUser] = useState<UserType | null>(null);
 
   const user = useUser(state => state.user);
   return (
@@ -61,12 +66,15 @@ export default function ProfileScreen({ navigation }: any) {
           <View style={styles.avatarWrapper}>
             <Image
               source={{
-                uri: 'https://i.pravatar.cc/300',
+                uri: selectedUser?.image,
               }}
               style={styles.avatar}
             />
 
-            <TouchableOpacity style={styles.editButton}>
+            <TouchableOpacity
+              style={styles.editButton}
+              onPress={() => setVisible(true)}
+            >
               <Ionicons name="pencil" size={16} color="#fff" />
             </TouchableOpacity>
           </View>
@@ -134,6 +142,16 @@ export default function ProfileScreen({ navigation }: any) {
 
           navigation.replace('Splash');
         }}
+      />
+      <UserModal
+        visible={visible}
+        onClose={() => setVisible(false)}
+        users={image_data}
+        onSelect={user => {
+          setSelectedUser(user);
+          setVisible(false);
+        }}
+        selectedUser={selectedUser}
       />
     </SafeAreaView>
   );
